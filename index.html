@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMRS TGT - General Hindi Practice MCQs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .start-screen {
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .feature-item {
+            background: #f5f5f5;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            font-size: 1.1em;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .quiz-screen {
+            display: none;
+            padding: 30px;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .info-box {
+            background: #f5f5f5;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .timer.warning {
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .question-card {
+            background: #fff;
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .question-number {
+            color: #667eea;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            padding: 18px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1em;
+            position: relative;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            background: #4caf50;
+            color: white;
+            border-color: #4caf50;
+        }
+
+        .option.wrong {
+            background: #f44336;
+            color: white;
+            border-color: #f44336;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .explanation {
+            background: #fff9e6;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-screen {
+            display: none;
+            padding: 50px 30px;
+            text-align: center;
+        }
+
+        .result-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .score-circle .percentage {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .score-circle .label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-box .label {
+            color: #666;
+            font-size: 1.1em;
+            margin-top: 5px;
+        }
+
+        .performance-message {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #4caf50;
+        }
+
+        .performance-message h3 {
+            color: #2e7d32;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .performance-message p {
+            color: #388e3c;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .quiz-info {
+                flex-direction: column;
+            }
+
+            .question-text {
+                font-size: 1.1em;
+            }
+
+            .option {
+                padding: 15px 20px;
+                font-size: 1em;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .score-circle .percentage {
+                font-size: 2.5em;
+            }
+        }
+
+        .topic-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 General Hindi Practice Test</h1>
+            <p>EMRS TGT Exam Preparation</p>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <h2>🎯 80 Comprehensive MCQs</h2>
+            <div class="features">
+                <div class="feature-item">✅ 80 व्यापक MCQs General Hindi पर</div>
+                <div class="feature-item">⏱️ 60 सेकंड timer प्रति प्रश्न</div>
+                <div class="feature-item">💡 तुरंत feedback detailed explanation के साथ</div>
+                <div class="feature-item">📊 Progress tracking</div>
+                <div class="feature-item">🎯 Score analysis अंत में</div>
+                <div class="feature-item">🏆 Performance message percentage के आधार पर</div>
+                <div class="feature-item">⬅️➡️ Previous/Next navigation</div>
+                <div class="feature-item">📱 Mobile responsive design</div>
+            </div>
+            <button class="start-btn" onclick="startQuiz()">🚀 Test शुरू करें</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <div class="quiz-info">
+                <div class="info-box">
+                    प्रश्न: <span id="currentQ">1</span> / <span id="totalQ">80</span>
+                </div>
+                <div class="info-box">
+                    Score: <span id="score">0</span> / <span id="attempted">0</span>
+                </div>
+                <div class="timer" id="timer">⏱️ 60s</div>
+            </div>
+
+            <div class="question-card">
+                <div class="topic-badge" id="topicBadge"></div>
+                <div class="question-number" id="questionNumber"></div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="options"></div>
+                <div class="explanation" id="explanation"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn" onclick="prevQuestion()">⬅️ पिछला</button>
+                <button class="nav-btn" id="nextBtn" onclick="nextQuestion()">अगला ➡️</button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <h2>🎉 परीक्षा पूर्ण!</h2>
+            
+            <div class="score-circle">
+                <div class="percentage" id="percentageScore"></div>
+                <div class="label">प्रतिशत</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number" id="totalScore"></div>
+                    <div class="label">सही उत्तर</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="wrongAnswers"></div>
+                    <div class="label">गलत उत्तर</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number" id="skippedQuestions"></div>
+                    <div class="label">छोड़े गए</div>
+                </div>
+            </div>
+
+            <div class="performance-message" id="performanceMessage"></div>
+
+            <button class="restart-btn" onclick="restartQuiz()">🔄 फिर से शुरू करें</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data - 80 Questions
+        const quizData = [
+            // Sandhi Questions (10)
+            {
+                topic: "संधि",
+                question: "हिमालय' का सही संधि विच्छेद क्या है?",
+                options: ["हिम + आलय", "हि + मालय", "हिमा + लय", "हिम + लय"],
+                correct: 0,
+                explanation: "हिमालय = हिम + आलय (दीर्घ स्वर संधि: अ + आ = आ)"
+            },
+            {
+                topic: "संधि",
+                question: "'सदैव' का संधि विच्छेद है:",
+                options: ["सदा + एव", "सद + ऐव", "स + दैव", "सद + एव"],
+                correct: 0,
+                explanation: "सदैव = सदा + एव (वृद्धि संधि: आ + ए = ऐ)"
+            },
+            {
+                topic: "संधि",
+                question: "'रवींद्र' किस संधि का उदाहरण है?",
+                options: ["गुण संधि", "यण संधि", "दीर्घ संधि", "वृद्धि संधि"],
+                correct: 1,
+                explanation: "रवींद्र = रवि + इंद्र (यण संधि: इ + इ = ई)"
+            },
+            {
+                topic: "संधि",
+                question: "'नीरोग' का संधि विच्छेद है:",
+                options: ["नी + रोग", "निः + रोग", "नीर + ओग", "नि + रोग"],
+                correct: 1,
+                explanation: "नीरोग = निः + रोग (विसर्ग संधि)"
+            },
+            {
+                topic: "संधि",
+                question: "'जगन्नाथ' में कौन सी संधि है?",
+                options: ["स्वर संधि", "व्यंजन संधि", "विसर्ग संधि", "यण संधि"],
+                correct: 1,
+                explanation: "जगन्नाथ = जगत् + नाथ (व्यंजन संधि: त् + न = न्न)"
+            },
+            {
+                topic: "संधि",
+                question: "'सूर्योदय' का सही विग्रह है:",
+                options: ["सूर्य + उदय", "सूर्यो + दय", "सूर + योदय", "सूर्य + योदय"],
+                correct: 0,
+                explanation: "सूर्योदय = सूर्य + उदय (गुण संधि: अ + उ = ओ)"
+            },
+            {
+                topic: "संधि",
+                question: "'मनोरथ' किस संधि का उदाहरण है?",
+                options: ["स्वर संधि", "विसर्ग संधि", "व्यंजन संधि", "यण संधि"],
+                correct: 1,
+                explanation: "मनोरथ = मनः + रथ (विसर्ग संधि: ः + र = ओ)"
+            },
+            {
+                topic: "संधि",
+                question: "'महर्षि' का संधि विच्छेद है:",
+                options: ["महा + ऋषि", "मह + ऋषि", "महः + ऋषि", "महार + षि"],
+                correct: 0,
+                explanation: "महर्षि = महा + ऋषि (दीर्घ संधि)"
+            },
+            {
+                topic: "संधि",
+                question: "'सज्जन' में कौन सी संधि है?",
+                options: ["स्वर संधि", "व्यंजन संधि", "विसर्ग संधि", "गुण संधि"],
+                correct: 1,
+                explanation: "सज्जन = सत् + जन (व्यंजन संधि: त् + ज = ज्ज)"
+            },
+            {
+                topic: "संधि",
+                question: "'नरेंद्र' का सही विग्रह क्या है?",
+                options: ["नर + इंद्र", "नरे + इंद्र", "नर + ईंद्र", "नरे + ईंद्र"],
+                correct: 0,
+                explanation: "नरेंद्र = नर + इंद्र (गुण संधि: अ + इ = ए)"
+            },
+
+            // Samas Questions (10)
+            {
+                topic: "समास",
+                question: "'राजपुत्र' में कौन सा समास है?",
+                options: ["तत्पुरुष", "कर्मधारय", "द्विगु", "द्वंद्व"],
+                correct: 0,
+                explanation: "राजपुत्र = राजा का पुत्र (तत्पुरुष समास - संबंध तत्पुरुष)"
+            },
+            {
+                topic: "समास",
+                question: "'नीलकमल' किस समास का उदाहरण है?",
+                options: ["द्वंद्व", "कर्मधारय", "बहुव्रीहि", "तत्पुरुष"],
+                correct: 1,
+                explanation: "नीलकमल = नीला है जो कमल (कर्मधारय समास - विशेषण + विशेष्य)"
+            },
+            {
+                topic: "समास",
+                question: "'त्रिलोक' का समास विग्रह है:",
+                options: ["तीन लोकों का समाहार", "तीन और लोक", "तीन लोक", "लोक के तीन"],
+                correct: 0,
+                explanation: "त्रिलोक = तीन लोकों का समाहार (द्विगु समास)"
+            },
+            {
+                topic: "समास",
+                question: "'माता-पिता' में कौन सा समास है?",
+                options: ["द्वंद्व", "तत्पुरुष", "द्विगु", "अव्ययीभाव"],
+                correct: 0,
+                explanation: "माता-पिता = माता और पिता (द्वंद्व समास - दोनों पद प्रधान)"
+            },
+            {
+                topic: "समास",
+                question: "'चक्रपाणि' किस समास का उदाहरण है?",
+                options: ["कर्मधारय", "बहुव्रीहि", "तत्पुरुष", "द्विगु"],
+                correct: 1,
+                explanation: "चक्रपाणि = चक्र है पाणि में जिसके (विष्णु) - बहुव्रीहि समास"
+            },
+            {
+                topic: "समास",
+                question: "'यथाशक्ति' में कौन सा समास है?",
+                options: ["अव्ययीभाव", "तत्पुरुष", "द्वंद्व", "कर्मधारय"],
+                correct: 0,
+                explanation: "यथाशक्ति = शक्ति के अनुसार (अव्ययीभाव समास - पूर्व पद अव्यय)"
+            },
+            {
+                topic: "समास",
+                question: "'चौराहा' का समास विग्रह है:",
+                options: ["चार राहों का समाहार", "चार और राहा", "चार राहों में", "राहों के चार"],
+                correct: 0,
+                explanation: "चौराहा = चार राहों का समाहार (द्विगु समास)"
+            },
+            {
+                topic: "समास",
+                question: "'देशभक्ति' किस समास का उदाहरण है?",
+                options: ["तत्पुरुष", "कर्मधारय", "द्वंद्व", "बहुव्रीहि"],
+                correct: 0,
+                explanation: "देशभक्ति = देश के लिए भक्ति (तत्पुरुष समास - संप्रदान तत्पुरुष)"
+            },
+            {
+                topic: "समास",
+                question: "'रात-दिन' में कौन सा समास है?",
+                options: ["द्वंद्व", "कर्मधारय", "तत्पुरुष", "द्विगु"],
+                correct: 0,
+                explanation: "रात-दिन = रात और दिन (द्वंद्व समास)"
+            },
+            {
+                topic: "समास",
+                question: "'महापुरुष' किस समास का उदाहरण है?",
+                options: ["कर्मधारय", "तत्पुरुष", "बहुव्रीहि", "द्विगु"],
+                correct: 0,
+                explanation: "महापुरुष = महान है जो पुरुष (कर्मधारय समास)"
+            },
+
+            // Vilom Shabd Questions (10)
+            {
+                topic: "विलोम शब्द",
+                question: "'आदि' का विलोम शब्द है:",
+                options: ["अंत", "मध्य", "प्रारंभ", "समाप्ति"],
+                correct: 0,
+                explanation: "'आदि' का विलोम 'अंत' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'उन्नति' का विपरीतार्थक शब्द क्या है?",
+                options: ["प्रगति", "अवनति", "विकास", "सफलता"],
+                correct: 1,
+                explanation: "'उन्नति' का विलोम 'अवनति' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'ज्ञान' का विलोम है:",
+                options: ["अज्ञान", "मूर्खता", "अशिक्षा", "अनपढ़"],
+                correct: 0,
+                explanation: "'ज्ञान' का विलोम 'अज्ञान' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'सुख' का विपरीतार्थक शब्द है:",
+                options: ["दुःख", "पीड़ा", "कष्ट", "संताप"],
+                correct: 0,
+                explanation: "'सुख' का विलोम 'दुःख' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'धर्म' का विलोम शब्द क्या है?",
+                options: ["अधर्म", "पाप", "अन्याय", "अधर्मी"],
+                correct: 0,
+                explanation: "'धर्म' का विलोम 'अधर्म' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'मित्र' का विलोम है:",
+                options: ["शत्रु", "दुश्मन", "विरोधी", "प्रतिद्वंद्वी"],
+                correct: 0,
+                explanation: "'मित्र' का विलोम 'शत्रु' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'जय' का विपरीतार्थक शब्द है:",
+                options: ["पराजय", "हार", "विफलता", "असफलता"],
+                correct: 0,
+                explanation: "'जय' का विलोम 'पराजय' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'लाभ' का विलोम शब्द क्या है?",
+                options: ["हानि", "नुकसान", "घाटा", "क्षति"],
+                correct: 0,
+                explanation: "'लाभ' का विलोम 'हानि' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'सत्य' का विलोम है:",
+                options: ["असत्य", "झूठ", "मिथ्या", "भ्रम"],
+                correct: 0,
+                explanation: "'सत्य' का विलोम 'असत्य' या 'झूठ' है"
+            },
+            {
+                topic: "विलोम शब्द",
+                question: "'आय' का विपरीतार्थक शब्द है:",
+                options: ["व्यय", "खर्च", "लागत", "निवेश"],
+                correct: 0,
+                explanation: "'आय' का विलोम 'व्यय' है"
+            },
+
+            // Paryayvachi Shabd Questions (10)
+            {
+                topic: "पर्यायवाची शब्द",
+                question: "'सूर्य' का पर्यायवाची शब्द नहीं है:",
+                options: ["रवि", "दिनकर", "शशि", "भानु"],
+                correct: 2,
+                explanation: "'शशि' चंद्रमा का पर्यायवाची है, सूर्य का नहीं"
+            },
+            {
+                topic: "पर्यायवाची शब्द",
+                question: "'जल' का समानार्थक शब्द है:",
+                options: ["नीर", "अग्नि", "वायु", "पृथ्वी"],
+                correct: 0,
+                explanation: "'नी र' जल का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'आकाश' के पर्यायवाची में कौन सा सही है?",
+options: ["गगन", "धरती", "समुद्र", "पर्वत"],
+correct: 0,
+explanation: "'गगन' आकाश का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'पृथ्वी' का पर्यायवाची नहीं है:",
+options: ["धरा", "वसुधा", "नभ", "भूमि"],
+correct: 2,
+explanation: "'नभ' आकाश का पर्यायवाची है, पृथ्वी का नहीं"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'चंद्रमा' का समानार्थक शब्द है:",
+options: ["शशि", "सूर्य", "तारा", "ग्रह"],
+correct: 0,
+explanation: "'शशि' चंद्रमा का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'वृक्ष' के पर्यायवाची में सही है:",
+options: ["तरु", "जल", "फूल", "फल"],
+correct: 0,
+explanation: "'तरु' वृक्ष/पेड़ का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'नदी' का पर्यायवाची शब्द है:",
+options: ["सरिता", "सागर", "पर्वत", "वन"],
+correct: 0,
+explanation: "'सरिता' नदी का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'राजा' का समानार्थक शब्द नहीं है:",
+options: ["नृप", "भूप", "प्रजा", "नरेश"],
+correct: 2,
+explanation: "'प्रजा' राजा की प्रजा है, पर्यायवाची नहीं"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'सागर' के पर्यायवाची में सही है:",
+options: ["समुद्र", "नदी", "झील", "तालाब"],
+correct: 0,
+explanation: "'समुद्र' सागर का पर्यायवाची है"
+},
+{
+topic: "पर्यायवाची शब्द",
+question: "'पुष्प' का पर्यायवाची है:",
+options: ["सुमन", "पत्ता", "डाली", "जड़"],
+correct: 0,
+explanation: "'सुमन' फूल/पुष्प का पर्यायवाची है"
+},
+// Shudhiyan Questions (10)
+        {
+            topic: "शुद्धियाँ",
+            question: "निम्नलिखित में शुद्ध वर्तनी है:",
+            options: ["परीक्षा", "परिक्षा", "परीछा", "परिछा"],
+            correct: 0,
+            explanation: "'परीक्षा' सही वर्तनी है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "कौन सा शब्द शुद्ध है?",
+            options: ["अध्यापक", "अधयापक", "अध्यापक", "अधियापक"],
+            correct: 0,
+            explanation: "'अध्यापक' सही वर्तनी है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "शुद्ध वाक्य चुनें:",
+            options: ["मैं घर जाता हूँ", "मैं जाता हूँ घर", "घर मैं जाता हूँ", "जाता हूँ मैं घर"],
+            correct: 0,
+            explanation: "'मैं घर जाता हूँ' व्याकरणिक रूप से शुद्ध है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "कौन सा शब्द शुद्ध है?",
+            options: ["सुन्दर", "सुंदर", "संुदर", "सूंदर"],
+            correct: 0,
+            explanation: "'सुन्दर' या 'सुंदर' दोनों सही हैं, पर 'सुन्दर' अधिक मानक है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "'यह किताब बहुत मोटा है' - इस वाक्य में क्या गलती है?",
+            options: ["लिंग की गलती", "वचन की गलती", "कारक की गलती", "कोई गलती नहीं"],
+            correct: 0,
+            explanation: "सही वाक्य: 'यह किताब बहुत मोटी है' (किताब स्त्रीलिंग)"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "शुद्ध शब्द चुनें:",
+            options: ["आशीर्वाद", "आर्शीवाद", "आशिरवाद", "आरशीवाद"],
+            correct: 0,
+            explanation: "'आशीर्वाद' सही वर्तनी है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "'मेरे को किताब दो' - शुद्ध रूप क्या होगा?",
+            options: ["मुझे किताब दो", "मेरे को दो किताब", "किताब मेरे को दो", "दो मेरे को किताब"],
+            correct: 0,
+            explanation: "'मुझे किताब दो' शुद्ध वाक्य है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "कौन सा शब्द शुद्ध है?",
+            options: ["प्रत्येक", "प्रतेक", "परत्येक", "परतेक"],
+            correct: 0,
+            explanation: "'प्रत्येक' सही वर्तनी है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "शुद्ध वर्तनी चुनें:",
+            options: ["मुहूर्त", "मुहुरत", "मुहूरत", "मुहुर्त"],
+            correct: 0,
+            explanation: "'मुहूर्त' सही वर्तनी है"
+        },
+        {
+            topic: "शुद्धियाँ",
+            question: "'उसने बहुत सारे गलतियाँ की' - शुद्ध रूप:",
+            options: ["उसने बहुत सारी गलतियाँ कीं", "उसने बहुत गलतियाँ सारे की", "बहुत गलतियाँ उसने की सारे", "गलतियाँ उसने बहुत की"],
+            correct: 0,
+            explanation: "'उसने बहुत सारी गलतियाँ कीं' शुद्ध वाक्य है"
+        },
+
+        // Vakyansh ke liye ek shabd (10)
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो पढ़ा-लिखा न हो' - एक शब्द में:",
+            options: ["अनपढ़", "मूर्ख", "अज्ञानी", "निरक्षर"],
+            correct: 0,
+            explanation: "'अनपढ़' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो देखने योग्य हो' - एक शब्द:",
+            options: ["दर्शनीय", "सुंदर", "आकर्षक", "मनोहर"],
+            correct: 0,
+            explanation: "'दर्शनीय' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो सुनने योग्य हो' - एक शब्द में:",
+            options: ["श्रवणीय", "मधुर", "सुंदर", "अच्छा"],
+            correct: 0,
+            explanation: "'श्रवणीय' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जिसे जीता न जा सके':",
+            options: ["अजेय", "शक्तिशाली", "बलवान", "योद्धा"],
+            correct: 0,
+            explanation: "'अजेय' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो कहा न जा सके':",
+            options: ["अकथनीय", "रहस्य", "गुप्त", "छिपा"],
+            correct: 0,
+            explanation: "'अकथनीय' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो थोड़ा बोलता हो':",
+            options: ["मितभाषी", "चुप", "शांत", "गंभीर"],
+            correct: 0,
+            explanation: "'मितभाषी' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो बहुत बोलता हो':",
+            options: ["वाचाल", "बातूनी", "बोलने वाला", "शोरगुल"],
+            correct: 0,
+            explanation: "'वाचाल' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो सब कुछ जानता हो':",
+            options: ["सर्वज्ञ", "विद्वान", "बुद्धिमान", "ज्ञानी"],
+            correct: 0,
+            explanation: "'सर्वज्ञ' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो मांस न खाता हो':",
+            options: ["शाकाहारी", "वेज", "पौधा खाने वाला", "निरामिष"],
+            correct: 0,
+            explanation: "'शाकाहारी' सही उत्तर है"
+        },
+        {
+            topic: "वाक्यांश के लिए एक शब्द",
+            question: "'जो दो भाषाएँ जानता हो':",
+            options: ["द्विभाषी", "विद्वान", "भाषाविद", "अनुवादक"],
+            correct: 0,
+            explanation: "'द्विभाषी' सही उत्तर है"
+        },
+
+        // Muhavare (15)
+        {
+            topic: "मुहावरे",
+            question: "'आंखें चुराना' मुहावरे का अर्थ है:",
+            options: ["नज़रें बचाना", "चोरी करना", "देखना", "छुपना"],
+            correct: 0,
+            explanation: "'आंखें चुराना' का अर्थ है नज़रें बचाना या सामना न करना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'अंधे की लाठी' का अर्थ है:",
+            options: ["एकमात्र सहारा", "कमजोर", "बेसहारा", "मजबूत"],
+            correct: 0,
+            explanation: "'अंधे की लाठी' का अर्थ है एकमात्र सहारा"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'कान भरना' मुहावरे का अर्थ:",
+            options: ["चुगली करना", "सुनना", "बहरा होना", "ध्यान देना"],
+            correct: 0,
+            explanation: "'कान भरना' का अर्थ है किसी के खिलाफ शिकायत करना या चुगली करना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'घी के दीये जलाना' का अर्थ है:",
+            options: ["खुशियाँ मनाना", "दुःखी होना", "पूजा करना", "रोशनी करना"],
+            correct: 0,
+            explanation: "'घी के दीये जलाना' का अर्थ है बहुत खुश होना और जश्न मनाना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'चांदी काटना' का सही अर्थ:",
+            options: ["खूब लाभ कमाना", "चोरी करना", "चांदी बेचना", "नुकसान होना"],
+            correct: 0,
+            explanation: "'चांदी काटना' का अर्थ है बहुत लाभ या फायदा कमाना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'नाक में दम करना' मुहावरे का अर्थ:",
+            options: ["परेशान करना", "मारना", "सांस लेना", "खुशबू लगाना"],
+            correct: 0,
+            explanation: "'नाक में दम करना' का अर्थ है बहुत परेशान करना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'पानी-पानी होना' का अर्थ है:",
+            options: ["बहुत लज्जित होना", "गीला होना", "बरसात होना", "रोना"],
+            correct: 0,
+            explanation: "'पानी-पानी होना' का अर्थ है बहुत शर्मिंदा या लज्जित होना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'हाथ धो बैठना' का सही अर्थ:",
+            options: ["खो देना", "हाथ साफ करना", "धोना", "पकड़ना"],
+            correct: 0,
+            explanation: "'हाथ धो बैठना' का अर्थ है किसी चीज़ से वंचित हो जाना या खो देना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'आंखें खुलना' मुहावरे का अर्थ:",
+            options: ["होश आना", "जागना", "देखना", "समझना"],
+            correct: 0,
+            explanation: "'आंखें खुलना' का अर्थ है सावधान होना या सच्चाई का पता लगना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'गागर में सागर भरना' का अर्थ:",
+            options: ["कम शब्दों में अधिक बात कहना", "पानी भरना", "असंभव काम", "बहुत काम"],
+            correct: 0,
+            explanation: "'गागर में सागर भरना' का अर्थ है थोड़े शब्दों में बहुत कुछ कह देना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'आसमान से बातें करना' का अर्थ:",
+            options: ["बहुत ऊंचा होना", "हवाई बातें करना", "झूठ बोलना", "उड़ना"],
+            correct: 0,
+            explanation: "'आसमान से बातें करना' का अर्थ है बहुत ऊंचा होना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'अंगूठा दिखाना' मुहावरे का अर्थ:",
+            options: ["इनकार करना", "सहमति देना", "हाथ दिखाना", "संकेत करना"],
+            correct: 0,
+            explanation: "'अंगूठा दिखाना' का अर्थ है साफ़ इनकार कर देना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'टका सा जवाब देना' का अर्थ:",
+            options: ["साफ़ इनकार करना", "पैसे देना", "जवाब देना", "बात करना"],
+            correct: 0,
+            explanation: "'टका सा जवाब देना' का अर्थ है स्पष्ट रूप से मना कर देना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'दाल न गलना' का सही अर्थ:",
+            options: ["सफल न होना", "खाना न पकना", "दाल बनाना", "असफलता"],
+            correct: 0,
+            explanation: "'दाल न गलना' का अर्थ है कार्य में सफलता न मिलना"
+        },
+        {
+            topic: "मुहावरे",
+            question: "'मुंह में पानी आना' का अर्थ:",
+            options: ["खाने की इच्छा होना", "प्यास लगना", "बोलना", "पीना"],
+            correct: 0,
+            explanation: "'मुंह में पानी आना' का अर्थ है कुछ खाने की तीव्र इच्छा होना"
+        },
+
+        // Lokoktiyan (10)
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'अंधों में काना राजा' लोकोक्ति का अर्थ:",
+            options: ["मूर्खों में कम पढ़ा भी विद्वान", "अंधा व्यक्ति", "राजा होना", "सबसे अच्छा"],
+            correct: 0,
+            explanation: "मूर्खों या अज्ञानियों में कम पढ़ा-लिखा व्यक्ति भी विद्वान माना जाता है"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'जैसी करनी वैसी भरनी' का अर्थ:",
+            options: ["कर्म का फल मिलना", "काम करना", "भरना", "देना"],
+            correct: 0,
+            explanation: "जैसा काम करोगे वैसा ही फल मिलेगा"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'जहां चाह वहां राह' का अर्थ:",
+            options: ["दृढ़ इच्छा से सब संभव", "रास्ता खोजना", "चाहना", "जाना"],
+            correct: 0,
+            explanation: "दृढ़ संकल्प हो तो रास्ता अवश्य मिल जाता है"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'दूध का दूध, पानी का पानी' का अर्थ:",
+            options: ["सच्चा न्याय", "दूध पीना", "पानी पीना", "मिलाना"],
+            correct: 0,
+            explanation: "न्याय करना, सही और गलत को अलग करना"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'आम के आम गुठलियों के दाम' का अर्थ:",
+            options: ["दोहरा लाभ", "आम खाना", "दाम लेना", "बेचना"],
+            correct: 0,
+            explanation: "एक साथ दो लाभ मिलना"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'अब पछताए होत क्या जब चिड़िया चुग गई खेत' का अर्थ:",
+            options: ["समय बीतने पर पछताना व्यर्थ", "खेत की रखवाली", "चिड़िया पकड़ना", "फसल खराब"],
+            correct: 0,
+            explanation: "समय निकल जाने के बाद पछताने से कोई लाभ नहीं"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'एक तो चोरी, दूसरे सीनाजोरी' का अर्थ:",
+            options: ["अपराध करके गुस्सा दिखाना", "चोरी करना", "सीना ठोकना", "लड़ना"],
+            correct: 0,
+            explanation: "अपराध करने के बाद उल्टा गुस्सा दिखाना"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'न नौ मन तेल होगा न राधा नाचेगी' का अर्थ:",
+            options: ["संसाधन न हो तो काम असंभव", "नाचना", "तेल लगाना", "राधा की बात"],
+            correct: 0,
+            explanation: "साधन न होने पर काम नहीं हो सकता"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'बिना विचारे जो करे सो पाछे पछताए' का अर्थ:",
+            options: ["बिना सोचे काम से पछतावा", "विचार करना", "काम करना", "पछताना"],
+            correct: 0,
+            explanation: "बिना सोचे-समझे काम करने से बाद में पछताना पड़ता है"
+        },
+        {
+            topic: "लोकोक्तियाँ",
+            question: "'मान न मान मैं तेरा मेहमान' का अर्थ:",
+            options: ["जबरदस्ती घुसना", "मेहमान बनना", "मानना", "न मानना"],
+            correct: 0,
+            explanation: "बिना बुलाए या जबरदस्ती कहीं जाना"
+        },
+
+        // Mixed Questions (5)
+        {
+            topic: "मिश्रित",
+            question: "'निर्जन' शब्द में कौन सा उपसर्ग है?",
+            options: ["निर्", "नि", "निः", "न"],
+            correct: 0,
+            explanation: "'निर्' उपसर्ग है जिसका अर्थ है 'बिना'"
+        },
+        {
+            topic: "मिश्रित",
+            question: "'पुस्तकालय' शब्द में कौन सा प्रत्यय है?",
+            options: ["आलय", "लय", "य", "कोई नहीं"],
+            correct: 0,
+            explanation: "'आलय' प्रत्यय है जिसका अर्थ है 'घर' या 'स्थान'"
+        },
+        {
+            topic: "मिश्रित",
+            question: "'हिंदी' किस भाषा परिवार से है?",
+            options: ["भारोपीय", "द्रविड़", "आस्ट्रिक", "चीनी-तिब्बती"],
+            correct: 0,
+            explanation: "हिंदी भारोपीय भाषा परिवार की भाषा है"
+        },
+        {
+            topic: "मिश्रित",
+            question: "'तुम' किस वचन का सर्वनाम है?",
+            options: ["बहुवचन", "एकवचन", "दोनों", "कोई नहीं"],
+            correct: 2,
+            explanation: "'तुम' एकवचन और बहुवचन दोनों में प्रयुक्त होता है"
+        },
+        {
+            topic: "मिश्रित",
+            question: "'करुणा' किस भाव का शब्द है?",
+            options: ["दया", "क्रोध", "घृणा", "प्रेम"],
+            correct: 0,
+            explanation: "'करुणा' का अर्थ है दया या कृपा का भाव"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let attempted = 0;
+    let timeLeft = 60;
+    let timerInterval;
+    let userAnswers = [];
+
+    function startQuiz() {
+        document.getElementById('startScreen').style.display = 'none';
+        document.getElementById('quizScreen').style.display = 'block';
+        document.getElementById('totalQ').textContent = quizData.length;
+        loadQuestion();
+        startTimer();
+    }
+
+    function loadQuestion() {
+        const q = quizData[currentQuestion];
+        document.getElementById('topicBadge').textContent = q.topic;
+        document.getElementById('questionNumber').textContent = `प्रश्न ${currentQuestion + 1}`;
+        document.getElementById('questionText').textContent = q.question;
+        document.getElementById('currentQ').textContent = currentQuestion + 1;
+        
+        const optionsHtml = q.options.map((option, index) => {
+            const isSelected = userAnswers[currentQuestion] === index;
+            const selectedClass = isSelected ? 'selected' : '';
+            return `<div class="option ${selectedClass}" onclick="selectAnswer(${index})">${option}</div>`;
+        }).join('');
+        
+        document.getElementById('options').innerHTML = optionsHtml;
+        document.getElementById('explanation').classList.remove('show');
+        
+        updateProgress();
+        updateNavButtons();
+    }
+
+    function selectAnswer(selected) {
+        if (userAnswers[currentQuestion] !== undefined) return;
+        
+        userAnswers[currentQuestion] = selected;
+        attempted++;
+        
+        const q = quizData[currentQuestion];
+        const options = document.querySelectorAll('.option');
+        
+        options.forEach((option, index) => {
+            option.classList.add('disabled');
+            if (index === q.correct) {
+                option.classList.add('correct');
+            }
+            if (index === selected && selected !== q.correct) {
+                option.classList.add('wrong');
+            }
+        });
+        
+        if (selected === q.correct) {
+            score++;
+        }
+        
+        document.getElementById('score').textContent = score;
+        document.getElementById('attempted').textContent = attempted;
+        
+        const explanation = document.getElementById('explanation');
+        explanation.innerHTML = `<h4>💡 व्याख्या:</h4><p>${q.explanation}</p>`;
+        explanation.classList.add('show');
+        
+        clearInterval(timerInterval);
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < quizData.length - 1) {
+            currentQuestion++;
+            timeLeft = 60;
+            loadQuestion();
+            startTimer();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            timeLeft = 60;
+            clearInterval(timerInterval);
+            loadQuestion();
+            
+            if (userAnswers[currentQuestion] === undefined) {
+                startTimer();
+            } else {
+                const q = quizData[currentQuestion];
+                const options = document.querySelectorAll('.option');
+                
+                options.forEach((option, index) => {
+                    option.classList.add('disabled');
+                    if (index === q.correct) {
+                        option.classList.add('correct');
+                    }
+                    if (index === userAnswers[currentQuestion] && userAnswers[currentQuestion] !== q.correct) {
+                        option.classList.add('wrong');
+                        }
+});
+const explanation = document.getElementById('explanation');
+                explanation.innerHTML = `<h4>💡 व्याख्या:</h4><p>${q.explanation}</p>`;
+                explanation.classList.add('show');
+            }
+        }
+    }
+
+    function updateNavButtons() {
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        
+        if (currentQuestion === quizData.length - 1) {
+            document.getElementById('nextBtn').textContent = 'परिणाम देखें 🎯';
+        } else {
+            document.getElementById('nextBtn').textContent = 'अगला ➡️';
+        }
+    }
+
+    function startTimer() {
+        const timerEl = document.getElementById('timer');
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = `⏱️ ${timeLeft}s`;
+            
+            if (timeLeft <= 10) {
+                timerEl.classList.add('warning');
+            } else {
+                timerEl.classList.remove('warning');
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                if (userAnswers[currentQuestion] === undefined) {
+                    userAnswers[currentQuestion] = -1; // Marked as skipped
+                }
+                nextQuestion();
+            }
+        }, 1000);
+    }
+
+    function updateProgress() {
+        const progress = ((currentQuestion + 1) / quizData.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    function showResults() {
+        clearInterval(timerInterval);
+        document.getElementById('quizScreen').style.display = 'none';
+        document.getElementById('resultScreen').style.display = 'block';
+        
+        const percentage = Math.round((score / quizData.length) * 100);
+        const wrong = attempted - score;
+        const skipped = quizData.length - attempted;
+        
+        document.getElementById('percentageScore').textContent = percentage + '%';
+        document.getElementById('totalScore').textContent = score;
+        document.getElementById('wrongAnswers').textContent = wrong;
+        document.getElementById('skippedQuestions').textContent = skipped;
+        
+        let performanceMsg = '';
+        let performanceClass = '';
+        
+        if (percentage >= 90) {
+            performanceMsg = '<h3>🏆 उत्कृष्ट! Outstanding Performance!</h3><p>आप Hindi में बहुत अच्छे हैं! EMRS TGT के लिए पूरी तरह तैयार हैं। Keep it up! 🎯</p>';
+        } else if (percentage >= 75) {
+            performanceMsg = '<h3>👍 बहुत अच्छा! Very Good!</h3><p>आपकी तैयारी अच्छी है। कुछ और practice करें और आप perfect हो जाएंगे! 📚</p>';
+        } else if (percentage >= 60) {
+            performanceMsg = '<h3>😊 अच्छा प्रयास! Good Attempt!</h3><p>आप सही दिशा में हैं। Regular practice से आप और improve कर सकते हैं। 💪</p>';
+        } else if (percentage >= 40) {
+            performanceMsg = '<h3>📖 और मेहनत चाहिए! Need More Practice!</h3><p>Basics पर ध्यान दें। Daily practice करें और concepts clear करें। आप कर सकते हैं! 🌟</p>';
+        } else {
+            performanceMsg = '<h3>💪 कड़ी मेहनत करें! Work Hard!</h3><p>Syllabus को अच्छे से पढ़ें। Regular practice और revision जरूरी है। Don\'t give up! 🚀</p>';
+        }
+        
+        document.getElementById('performanceMessage').innerHTML = performanceMsg;
+    }
+
+    function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        attempted = 0;
+        timeLeft = 60;
+        userAnswers = [];
+        
+        document.getElementById('resultScreen').style.display = 'none';
+        document.getElementById('startScreen').style.display = 'block';
+        document.getElementById('score').textContent = '0';
+        document.getElementById('attempted').textContent = '0';
+    }
+</script>
+</body>
+</html>
